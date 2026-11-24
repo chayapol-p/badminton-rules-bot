@@ -40,6 +40,16 @@ The web app is built spec-first, one thin slice at a time, with the `co-writing-
 - **The answer (record 0027):** `answer_sentences` holds the answer with `[n]` markers; marker `[n]` is `citations[n - 1]` (its quote and source name).
 - **Tests never call a paid API:** app tests use a stub bot that returns a fixed, correctly shaped answer. A live check calls Mistral once, by hand, on Job's Mac.
 
+## Working alongside other sessions
+
+Two coding sessions may work in this repo at the same time, for example a refactor and an app slice. These rules keep one from breaking the other.
+
+1. Each piece of work has its own branch. Never push to `main`; work reaches `main` only through a pull request.
+2. Before you start, run `git status` and `git worktree list` to see what another session is changing. Never switch branches, stash or commit in a folder another session is working in.
+3. Agree up front which files each piece of work owns, and stay out of the other's files. Example: the deploy slice only adds the Vercel config and the deploy entry point, and the refactor leaves those files alone.
+4. Merge one at a time, in the agreed order. Example: the refactor merges first. The other branch then rebases onto the new `main` and runs the checks below again before it merges.
+5. Whichever session finishes first tells Job, and Job tells the other one.
+
 ## Checks before every commit
 
 ```bash
